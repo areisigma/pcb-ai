@@ -1,0 +1,51 @@
+# =============================================================================
+# PCB Agent Server — training/dataset/pcb_samples.jsonl
+# =============================================================================
+#
+# OPIS:
+#   Dataset treningowy dla fine-tuningu modelu językowego na zadaniach
+#   projektowania PCB. Format: JSON Lines (JSONL) — każda linia to jeden
+#   kompletny przykład treningowy w formacie chat z tool calls.
+#
+# FORMAT KAŻDEJ LINII:
+#   {"messages": [
+#     {"role": "user",      "content": "opis projektu PCB"},
+#     {"role": "assistant", "content": null,
+#      "tool_calls": [{"id": "...", "type": "function",
+#                      "function": {"name": "...", "arguments": "..."}}]},
+#     {"role": "tool",      "tool_call_id": "...", "content": "{wynik JSON}"},
+#     ... (kolejne kroki agenta) ...
+#     {"role": "assistant", "content": "podsumowanie projektu"}
+#   ]}
+#
+# JAK JEST UŻYWANY W PROJEKCIE:
+#   - Wczytywany przez training/finetune.sh jako źródło danych treningowych
+#   - Opcjonalnie uzupełniany automatycznie podczas sesji agenta
+#     jeśli SAVE_TRAINING_SESSIONS=true w .env
+#
+# JAK BUDOWAĆ DATASET:
+#   1. Uruchamiaj agenta z różnymi promptami PCB
+#   2. Udane sesje (poprawnie zaprojektowane płytki) zapisuj do tego pliku
+#   3. Cel: min. 100 przykładów przed pierwszym fine-tuningiem,
+#      najlepiej 500+ dla dobrej jakości
+#
+# TYPY PRZYKŁADÓW DO ZEBRANIA:
+#   - Filtry RC/RL/LC (różne częstotliwości, obudowy SMD/THT)
+#   - Dzielniki napięcia
+#   - Układy LED z rezystorem
+#   - Zasilacze liniowe (LDO, np. AMS1117)
+#   - Wzmacniacze operacyjne (np. NE5532, TL072)
+#   - Mikrokontrolery z peryferiami (np. ATmega328, ESP32)
+#
+# KONFIGURACJA (.env):
+#   SAVE_TRAINING_SESSIONS   — automatyczne zapisywanie sesji (true/false)
+#   TRAINING_DATASET_PATH    — ścieżka do tego pliku
+# =============================================================================
+#
+# UWAGA: Ten plik nie może zawierać komentarzy w formacie JSONL.
+# Powyższy blok zostanie zignorowany przez parser JSON Lines
+# (linie zaczynające się od # są traktowane jako komentarze przez
+# niektóre parsery; jeśli Twój parser ich nie obsługuje, usuń ten blok).
+#
+# Przykładowy wpis treningowy (odkomentuj i wypełnij danymi):
+# {"messages": [{"role": "user", "content": "Zaprojektuj filtr RC 1kHz, SMD 0805"}, {"role": "assistant", "content": "Projekt gotowy."}]}

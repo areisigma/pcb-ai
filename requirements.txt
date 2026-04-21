@@ -1,0 +1,66 @@
+# =============================================================================
+# PCB Agent Server — Zależności Python (requirements.txt)
+# =============================================================================
+#
+# OPIS:
+#   Lista wszystkich zależności Python wymaganych do uruchomienia projektu.
+#   Podzielona na sekcje odpowiadające komponentom systemu.
+#
+# UŻYCIE:
+#   Instalacja wszystkich zależności (środowisko produkcyjne/deweloperskie):
+#     pip install -r requirements.txt
+#
+#   Instalacja tylko zależności serwera API (bez fine-tuningu):
+#     pip install fastapi uvicorn pydantic python-dotenv openai requests
+#
+# UWAGA:
+#   - `pcbnew` jest dostarczany razem z instalacją KiCad i NIE jest dostępny
+#     przez pip. Musi być dostępny w PYTHONPATH (patrz README.md).
+#   - Zależności do fine-tuningu (sekcja [FINE-TUNING]) wymagają GPU NVIDIA
+#     z CUDA 12.x i są opcjonalne dla podstawowego działania projektu.
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# [CORE] Serwer REST API
+# -----------------------------------------------------------------------------
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+pydantic>=2.7.0
+python-dotenv>=1.0.1
+
+
+# -----------------------------------------------------------------------------
+# [CORE] Agent AI
+# -----------------------------------------------------------------------------
+openai>=1.30.0
+requests>=2.32.0
+
+
+# -----------------------------------------------------------------------------
+# [GUI] Interfejs graficzny
+# -----------------------------------------------------------------------------
+# Wybierz jeden tryb GUI (patrz GUI_MODE w .env):
+#   - PyWebView: natywne okno desktopowe
+#   - Gradio: interfejs webowy
+pywebview>=5.0.5
+gradio>=4.36.0
+
+
+# -----------------------------------------------------------------------------
+# [UTILS] Narzędzia ogólne
+# -----------------------------------------------------------------------------
+python-multipart>=0.0.9
+
+
+# -----------------------------------------------------------------------------
+# [FINE-TUNING] Opcjonalne — wymagają GPU NVIDIA + CUDA 12.x
+# -----------------------------------------------------------------------------
+# Odkomentuj poniższe linie tylko jeśli zamierzasz przeprowadzić fine-tuning:
+#
+# unsloth[colab-new] @ git+https://github.com/unslothai/unsloth.git
+# transformers>=4.41.0
+# trl>=0.9.0
+# datasets>=2.19.0
+# accelerate>=0.30.0
+# bitsandbytes>=0.43.0

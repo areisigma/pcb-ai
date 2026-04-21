@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!--
+=============================================================================
+PCB Agent Server — gui/static/index.html
+=============================================================================
+
+OPIS:
+    Główny plik interfejsu webowego PCB Agent Designer. Wyświetlany
+    w przeglądarce (lub oknie PyWebView) jako wizualna powłoka dla agenta AI.
+    Składa się z dwóch paneli: bocznego panelu sterowania i głównego
+    obszaru podglądu projektu PCB.
+
+ZAWARTOŚĆ:
+    - Panel boczny (sidebar):
+        * Pole tekstowe do wpisania opisu projektu PCB (prompt)
+        * Przycisk "Generuj projekt" — wysyła prompt do /agent/run
+        * Log tekstowy — wyświetla kroki agenta i wyniki narzędzi
+        * Przyciski eksportu: "Gerber" i "KiCad" — pobierają pliki
+    - Panel główny (viewer):
+        * Komponent <kicanvas-embed> — renderuje .kicad_pcb w czasie
+          rzeczywistym bezpośrednio w przeglądarce (bez KiCad)
+        * Automatycznie odświeżany po każdym wygenerowaniu projektu
+
+ZEWNĘTRZNE ZALEŻNOŚCI (CDN):
+    - KiCanvas Web Component (https://kicanvas.org)
+      Wczytywany z CDN jako moduł ES. Wymaga połączenia z internetem
+      lub lokalnego hostowania pliku kicanvas.js.
+      Projekt: https://github.com/theacodes/kicanvas
+
+KOMUNIKACJA Z BACKENDEM:
+    Wszystkie żądania wysyłane są do backendu gui/app.py (lub api/main.py):
+    - POST /agent/run      — uruchamia agenta z promptem użytkownika
+    - POST /export/gerber  — generuje pliki Gerber
+    - POST /export/kicad   — generuje plik .kicad_pcb
+    - GET  /export/preview — pobiera aktualny .kicad_pcb do podglądu
+
+JAK JEST UŻYWANY W PROJEKCIE:
+    Serwowany przez gui/app.py jako odpowiedź na GET /.
+    Otwierany automatycznie w przeglądarce jeśli GUI_AUTO_OPEN=true.
+
+JAK UŻYTKOWNIK MOŻE GO UŻYĆ:
+    Po uruchomieniu gui/app.py otwórz w przeglądarce:
+    http://localhost:7860
+    Wpisz opis projektu i kliknij "Generuj projekt".
+
+KONFIGURACJA:
+    Adres backendu jest automatycznie pobierany z window.location
+    (ta sama domena i port co serwer GUI).
+=============================================================================
+-->
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCB Agent Designer</title>
+    <!-- KiCanvas — Web Component do podglądu .kicad_pcb w przeglądarce -->
+    <!-- Dokumentacja: https://kicanvas.org / https://github.com/theacodes/kicanvas -->
+    <script type="module" src="https://kicanvas.org/kicanvas/kicanvas.js"></script>
+
+    <!-- TODO: Implementacja stylów i logiki JS w Fazie 3 -->
+</head>
+<body>
+    <!-- TODO: Implementacja UI w Fazie 3 -->
+    <!-- Patrz: pcb-ai-idea.md, sekcja "6. GUI — podgląd projektu w przeglądarce" -->
+    <p style="font-family:sans-serif;padding:2rem;color:#666;">
+        PCB Agent Designer — interfejs w przygotowaniu (Faza 3).
+    </p>
+</body>
+</html>

@@ -1,0 +1,44 @@
+# =============================================================================
+# PCB Agent Server — .gitignore
+# =============================================================================
+
+# Zmienne środowiskowe (zawierają dane wrażliwe)
+.env
+
+# Wygenerowane pliki PCB (duże, binarne lub produkcyjne)
+exports/gerber/*/
+exports/kicad/*/
+exports/tmp/
+
+# Logi
+logs/*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Fine-tuning — modele (bardzo duże pliki)
+training/pcb-model-lora/
+training/pcb-model-gguf/
+*.gguf
+*.safetensors
+*.bin
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
